@@ -1,0 +1,33 @@
+name: 'cdo_challenge_pipeline'
+version: '1.0.0'
+config-version: 2
+
+profile: 'cdo_challenge_profile'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+    - "target"
+    - "dbt_packages"
+
+models:
+  cdo_challenge_pipeline:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+    intermediate:
+      +materialized: ephemeral
+
+vars:
+  # Variables del proyecto
+  cdo_challenge_bucket: "desafio-deacero-143d30a0-d8f8-4154-b7df-1773cf286d32"
+  cdo_challenge_file: "cdo_challenge.csv.gz"
+  target_database: "cdo_challenge_db"
+  target_schema: "raw_data"

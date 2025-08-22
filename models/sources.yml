@@ -1,0 +1,24 @@
+version: 2
+
+sources:
+  - name: gcs
+    description: "Google Cloud Storage source for CDO Challenge data"
+    tables:
+      - name: cdo_challenge
+        description: "Raw CDO Challenge CSV data from GCS"
+        external:
+          location: "gs://{{ var('cdo_challenge_bucket') }}/{{ var('cdo_challenge_file') }}"
+          file_format: csv
+          csv_options:
+            skip_leading_rows: 1
+            field_delimiter: ','
+            quote: '"'
+            allow_quoted_newlines: true
+            allow_jagged_rows: false
+        columns:
+          # Estas columnas se detectarán automáticamente, pero puedes definirlas aquí
+          # para validaciones específicas
+          - name: _loaded_at
+            description: "Timestamp when data was loaded"
+            tests:
+              - not_null
